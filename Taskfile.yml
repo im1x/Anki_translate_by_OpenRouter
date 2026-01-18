@@ -1,0 +1,20 @@
+version: '3'
+
+tasks:
+  build:
+    desc: Build the Anki addon package (.ankiaddon file)
+    cmds:
+      - python -c "import shutil; shutil.make_archive('translate_by_openrouter', 'zip', 'translate_by_openrouter')"
+      - mv translate_by_openrouter.zip translate_by_openrouter.ankiaddon
+
+  clean:
+    desc: Remove build artifacts
+    cmds:
+      - rm -f translate_by_openrouter.ankiaddon
+
+  install:
+    desc: Build and install the addon (copy to Anki addons folder)
+    deps: [build]
+    cmds:
+      - echo "Built addon: translate_by_openrouter.ankiaddon"
+      - echo "To install: Open Anki -> Tools -> Add-ons -> Install from file -> select translate_by_openrouter.ankiaddon"
