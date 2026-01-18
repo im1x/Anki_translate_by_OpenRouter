@@ -58,9 +58,9 @@ class TranslationDialog(QDialog):
         
         # Language Selection Group
         lang_layout = QHBoxLayout()
-        lang_layout.addWidget(QLabel("From Language (English, Russian, etc.):"))
+        lang_layout.addWidget(QLabel("From Language:"))
         lang_layout.addWidget(self.from_lang_edit)
-        lang_layout.addWidget(QLabel("To Language (English, Russian, etc.):"))
+        lang_layout.addWidget(QLabel("To Language:"))
         lang_layout.addWidget(self.to_lang_edit)
         layout.addLayout(lang_layout)
         
