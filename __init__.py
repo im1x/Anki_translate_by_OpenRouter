@@ -49,27 +49,41 @@ class TranslationDialog(QDialog):
         self.log_text = QTextEdit()
         self.log_text.setReadOnly(True)
         layout = QVBoxLayout()
+        
+        # Neural Network Access Group
         layout.addWidget(QLabel("OpenRouter API Key:"))
         layout.addWidget(self.api_key_edit)
         layout.addWidget(QLabel("Model (e.g., openai/gpt-3.5-turbo):"))
         layout.addWidget(self.model_edit)
-        layout.addWidget(QLabel("From Language:"))
-        layout.addWidget(self.from_lang_edit)
-        layout.addWidget(QLabel("To Language:"))
-        layout.addWidget(self.to_lang_edit)
-        layout.addWidget(QLabel("Source Field:"))
-        layout.addWidget(self.source_combo)
-        layout.addWidget(QLabel("Target Field:"))
-        layout.addWidget(self.target_combo)
-        layout.addWidget(QLabel("Max Translations:"))
-        layout.addWidget(self.max_trans_edit)
+        
+        # Language Selection Group
+        lang_layout = QHBoxLayout()
+        lang_layout.addWidget(QLabel("From Language (English, Russian, etc.):"))
+        lang_layout.addWidget(self.from_lang_edit)
+        lang_layout.addWidget(QLabel("To Language (English, Russian, etc.):"))
+        lang_layout.addWidget(self.to_lang_edit)
+        layout.addLayout(lang_layout)
+        
+        # Field Selection Group
+        field_layout = QHBoxLayout()
+        field_layout.addWidget(QLabel("Source Field:"))
+        field_layout.addWidget(self.source_combo)
+        field_layout.addWidget(QLabel("Target Field:"))
+        field_layout.addWidget(self.target_combo)
+        layout.addLayout(field_layout)
+        
+        # Translation Settings Group
+        trans_layout = QHBoxLayout()
+        trans_layout.addWidget(QLabel("Max Translations:"))
+        trans_layout.addWidget(self.max_trans_edit)
+        layout.addLayout(trans_layout)
+        
         layout.addWidget(self.start_btn)
-        layout.addWidget(self.progress_bar)
         layout.addWidget(QLabel("Log:"))
         layout.addWidget(self.log_text)
         self.setLayout(layout)
         # Set smaller window height
-        self.resize(400, 350)
+        self.resize(500, 350)
 
 
     def closeEvent(self, event):
