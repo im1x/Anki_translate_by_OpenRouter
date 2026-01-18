@@ -27,7 +27,7 @@ class TranslationDialog(QDialog):
         if not config:
             config = {"api_key": "", "model": "openai/gpt-3.5-turbo", "from_lang": "", "to_lang": "", "source_field": "", "target_field": "", "max_translations": 3}
         self.api_key_edit = QLineEdit(config.get("api_key", ""))
-        self.model_edit = QLineEdit(config.get("model", "openai/gpt-3.5-turbo"))
+        self.model_edit = QLineEdit(config.get("model", ""))
         self.from_lang_edit = QLineEdit(config.get("from_lang", ""))
         self.to_lang_edit = QLineEdit(config.get("to_lang", ""))
         self.api_key_edit = QLineEdit(config["api_key"])
