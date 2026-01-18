@@ -1,0 +1,9 @@
+{
+    "package": "translate_by_openrouter",
+    "name": "Translate by OpenRouter",
+    "mod": 1768176000,
+    "desc": "Addon for translating words using OpenRouter API",
+    "conflicts": [],
+    "min_point_version": 0,
+    "max_point_version": 999999
+}
